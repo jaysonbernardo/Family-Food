@@ -1,0 +1,265 @@
+:root {
+    --wood-dark: #3d2b1f;
+    --wood-medium: #8b5a2b;
+    --vintage-cream: #f4ede0;
+    --serving-green: #386144;
+    --text-dark: #3d2b1f;
+    --priority-gold: #b87f20;
+}
+
+/* Base Container */
+.customer-view-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--vintage-cream);
+    background-image: url('https://www.transparenttextures.com/patterns/wood-pattern.png');
+    color: var(--text-dark);
+    font-family: 'Georgia', 'Times New Roman', serif;
+    overflow: hidden;
+}
+
+/* Header Row (grid split 50/50) */
+.customer-header-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 12vh;
+    border-bottom: 4px solid var(--wood-dark);
+}
+
+.status-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 2.2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.preparing-label {
+    background-color: #e2e2e2;
+    color: var(--text-dark);
+}
+
+.serving-label {
+    background-color: var(--serving-green);
+    color: #ffffff;
+}
+
+/* Main Content (grid split 50/50) */
+.customer-main-content {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+}
+
+.column-section {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+}
+
+.preparing-column {
+    border-right: 2px dashed rgba(61, 43, 31, 0.2);
+}
+
+/* Order Numbers and Item Layout */
+.order-number-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 50px;
+}
+
+.order-number-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 10px;
+    gap: 10px;
+}
+
+.preparing-item {
+    font-size: 3.5rem;
+    color: rgba(61, 43, 31, 0.3);
+}
+
+.serving-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 3.5rem;
+    line-height: 0.9;
+    margin: 10px 0;
+}
+
+.indicator-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    justify-content: center;
+    align-items: center;
+}
+
+.order-type-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(61, 43, 31, 0.1);
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    color: var(--wood-medium);
+    font-weight: bold;
+    font-size: 1rem;
+    line-height: 1;
+}
+
+/* Indicators on Serving Side (Darker Colors) */
+.highlight-serving .order-type-indicator {
+    background: var(--serving-green);
+    color: white;
+}
+
+/* Priority Colors when Serving (Red Overrides) */
+.highlight-serving.priority-order .order-id-text {
+    color: #ff4444 !important;
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+}
+
+.highlight-serving.priority-order .priority-badge {
+    background: #ff4444 !important;
+    color: white;
+    border: none;
+}
+
+/* Priority badge styling on Serving side */
+.highlight-serving .priority-badge {
+    background: var(--priority-gold);
+    text-align: center;
+    border: none;
+}
+
+/* Priority Colors when Preparing (Gold/Brown) */
+.preparing-column .priority-order .order-id-text {
+    color: var(--priority-gold);
+}
+
+.preparing-column .priority-order .priority-badge {
+    background: transparent;
+    color: var(--priority-gold);
+    border: 1px solid rgba(184, 127, 32, 0.3);
+}
+
+/* Pulse animation for Serving numbers */
+.highlight-serving {
+    animation: pulse-serving 2s infinite;
+}
+
+.priority-badge {
+    width: 28px;
+    height: 28px;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.highlight-serving .priority-badge {
+    background: #ff4444;
+    color: white;
+    border: none;
+}
+
+.priority-order .order-id-text {
+    color: #ff4444;
+}
+
+@keyframes pulse-serving {
+    0% {
+        transform: scale(1.2);
+    }
+    50% {
+        transform: scale(1.25);
+    }
+    100% {
+        transform: scale(1.2);
+    }
+}
+
+/* Right Content Wrapper */
+.serving-content-wrapper {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Graphic Area Styling (Bowl and Tray) */
+.served-graphic-area {
+    align-self: flex-end;
+    text-align: center;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.served-graphic-svg {
+    width: 220px; /* Specific width for the bowl and tray image */
+    height: auto;
+}
+
+.coming-to-you-text {
+    margin-top: 5px;
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--wood-medium);
+}
+
+/* --- STEAM ANIMATION SETUP --- */
+.graphic-steam {
+    animation: steam-rise 2s ease-in-out infinite;
+    opacity: 0;
+}
+
+.steam-line-1 { animation-delay: 0s; }
+.steam-line-2 { animation-delay: 0.5s; }
+.steam-line-3 { animation-delay: 1s; }
+
+@keyframes steam-rise {
+    0% {
+        transform: translateY(0);
+        opacity: 0.8;
+    }
+    50% {
+        transform: translateY(-8px) translateX(2px);
+        opacity: 0.4;
+    }
+    100% {
+        transform: translateY(-16px) translateX(-2px);
+        opacity: 0;
+    }
+}
+
+/* Footer Styling */
+.customer-footer {
+    height: 5vh;
+    background-color: var(--wood-dark);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: bold;
+    letter-spacing: 5px;
+}
